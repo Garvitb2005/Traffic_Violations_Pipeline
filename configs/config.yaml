@@ -1,0 +1,69 @@
+# Master Configuration for Video-to-Dataset Pipeline for Traffic Violations
+project:
+  name: "traffic-violation-pipeline"
+  version: "1.0.0"
+  seed: 42
+
+paths:
+  raw_videos_dir: "data/raw"
+  extracted_dir: "data/extracted"
+  processed_dir: "data/processed"
+  annotations_dir: "data/annotations"
+  yolo_dataset_dir: "data/yolo_dataset"
+  reports_dir: "reports"
+  figures_dir: "reports/figures"
+  tables_dir: "reports/tables"
+  experiments_dir: "reports/experiments"
+  models_dir: "models"
+  classes_config: "configs/classes.yaml"
+
+extraction:
+  supported_extensions: [".mp4", ".avi", ".mov", ".mkv"]
+  sampling_intervals_sec: [0.5, 1.0, 2.0]
+  default_sampling_interval_sec: 1.0
+  image_format: "jpg"
+  jpeg_quality: 95
+  max_frames_per_video: null  # null for all frames at interval
+
+duplicate_detection:
+  hash_size: 8               # 8x8 -> 64-bit pHash
+  hamming_threshold: 6       # <= threshold considered near-duplicate (0 = exact perceptual match)
+  exact_pixel_check: true    # Distinguish exact SHA-256/0-distance matches vs near-duplicates
+  window_size: 25            # Compare against rolling window within same video + global buckets for speed
+  comparison_mode: "hybrid"  # "pairwise" for small datasets, "hybrid" for large datasets
+
+splitting:
+  seed: 42
+  ratios:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+  min_videos_for_split: 3
+  stratify_by_video: true
+
+annotation:
+  format: "yolo"
+  allow_empty_labels: true   # Background frames with no vehicles are valid in YOLO
+  min_box_area_norm: 0.0001  # Filter degenerate zero-area boxes
+
+training:
+  model_architecture: "yolo11n.pt"
+  epochs: 20
+  batch_size: 16
+  image_size: 640
+  device: "auto"             # "auto", "cpu", "0" (CUDA), or "mps"
+  workers: 2
+  patience: 10
+  lr0: 0.01
+  seed: 42
+  deterministic: true
+
+evaluation:
+  conf_threshold: 0.25
+  iou_threshold: 0.50
+  split_to_evaluate: "test"  # Final evaluation only on held-out test split
+
+versioning:
+  dataset_version: "v1.0.0"
+  annotation_version: "v1.0.0"
+  dataset_source: "sample-synthetic-traffic"  # Update to "ua-detrac" or "faculty-junction-clips" for real data

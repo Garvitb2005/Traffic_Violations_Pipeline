@@ -1,0 +1,31 @@
+# Configurable Object Detection Class Schema
+# Note: Initial classes align with UA-DETRAC / urban traffic vehicle categories.
+# Violation classes (e.g., red_light_jump, no_helmet, wrong_way) should ONLY be enabled
+# when footage provides clear visual evidence (traffic signal state, lane markings, etc.).
+
+classes:
+  0: "car"
+  1: "motorcycle"
+  2: "bus"
+  3: "truck"
+
+# Mapping from UA-DETRAC XML vehicle_type strings to project class IDs
+ua_detrac_mapping:
+  car: 0
+  taxi: 0
+  suv: 0
+  sedan: 0
+  van: 3
+  minivan: 0
+  bus: 2
+  truck: 3
+  others: 3
+
+# Optional violation classes (disabled by default; enable only with visually verifiable labels)
+optional_violation_classes:
+  enabled: false
+  classes:
+    4: "wrong_way_vehicle"
+    5: "red_light_violation"
+    6: "no_helmet_rider"
+    7: "stop_line_crossing"
