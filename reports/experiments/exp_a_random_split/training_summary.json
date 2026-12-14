@@ -1,0 +1,21 @@
+{
+  "experiment_name": "exp_a_random_split",
+  "split_strategy": "random_frame",
+  "model_architecture": "yolo11n.pt",
+  "device_used": "cpu",
+  "epochs": 25,
+  "batch_size": 4,
+  "image_size": 320,
+  "seed": 42,
+  "data_yaml": "/Users/garvit/Desktop/sem/sem 7/exam/Feature Engineering & MLOps/traffic-violation-pipeline/data/sample_generated/yolo_dataset/exp_a_random_split/data.yaml",
+  "save_dir": "/Users/garvit/Desktop/sem/sem 7/exam/Feature Engineering & MLOps/traffic-violation-pipeline/reports/experiments/exp_a_random_split",
+  "best_weights": "/Users/garvit/Desktop/sem/sem 7/exam/Feature Engineering & MLOps/traffic-violation-pipeline/reports/experiments/exp_a_random_split/weights/best.pt",
+  "last_weights": "/Users/garvit/Desktop/sem/sem 7/exam/Feature Engineering & MLOps/traffic-violation-pipeline/reports/experiments/exp_a_random_split/weights/last.pt",
+  "val_metrics": {
+    "metrics/precision(B)": 0.9877714469654172,
+    "metrics/recall(B)": 0.9809802706745192,
+    "metrics/mAP50(B)": 0.995,
+    "metrics/mAP50-95(B)": 0.9390326298701298,
+    "fitness": 0.9390326298701298
+  }
+}

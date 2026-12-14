@@ -1,0 +1,4 @@
+sampling_interval_sec,total_frames,unique_frames,redundant_frames,exact_duplicates,near_duplicates,duplicate_ratio_pct
+0.5,160,69,91,30,61,56.88
+1.0,80,43,37,12,25,46.25
+2.0,40,27,13,0,13,32.5

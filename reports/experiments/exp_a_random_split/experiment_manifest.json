@@ -1,0 +1,39 @@
+{
+  "experiment_id": "exp_a_random_split",
+  "created_at_utc": "2026-12-14T16:08:00.440772+00:00",
+  "git": {
+    "branch": "feature/evaluation",
+    "commit": "a7106e3",
+    "dirty": "True"
+  },
+  "dataset": {
+    "version": "v1.0.0",
+    "source": "sample-synthetic-traffic",
+    "sampling_interval_sec": 1.0,
+    "annotation_version": "v1.0.0"
+  },
+  "splitting": {
+    "seed": 42,
+    "strategy": "random_frame"
+  },
+  "model": {
+    "architecture": "yolo11n.pt",
+    "training_config": {
+      "epochs": 25,
+      "batch_size": 4,
+      "image_size": 320,
+      "device": "cpu",
+      "lr0": 0.01,
+      "patience": 10,
+      "deterministic": true
+    }
+  },
+  "metrics": {
+    "metrics/precision(B)": 0.9877714469654172,
+    "metrics/recall(B)": 0.9809802706745192,
+    "metrics/mAP50(B)": 0.995,
+    "metrics/mAP50-95(B)": 0.9390326298701298,
+    "fitness": 0.9390326298701298
+  },
+  "extra": {}
+}

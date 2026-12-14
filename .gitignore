@@ -57,6 +57,7 @@ weights/
 reports/experiments/*/weights/
 reports/experiments/*/train_batch*.jpg
 reports/experiments/*/val_batch*.jpg
+reports/experiments/*/labels.jpg
 
 # Environment & secrets
 .env

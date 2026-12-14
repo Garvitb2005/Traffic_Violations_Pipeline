@@ -1,0 +1,3 @@
+strategy,total_frames,train_frames,val_frames,test_frames,total_videos,train_videos,val_videos,test_videos,overlapping_videos_count,source_video_overlap_pct,train_val_video_overlap,train_test_video_overlap,val_test_video_overlap,val_contaminated_frames,val_contamination_pct,test_contaminated_frames,test_contamination_pct,overall_cross_split_contamination_pct,mean_min_hamming_val_to_train,mean_min_hamming_test_to_train,cross_split_duplicate_groups,total_duplicate_groups,hamming_threshold
+random_frame,80,56,12,12,10,10,8,6,8,80.0,8,6,6,5,41.67,6,50.0,45.83,7.5,7.0,9,43,6
+video_level,80,48,16,16,10,6,2,2,0,0.0,0,0,0,4,25.0,2,12.5,18.75,9.12,13.88,4,43,6

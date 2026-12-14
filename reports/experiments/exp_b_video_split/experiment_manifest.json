@@ -1,0 +1,39 @@
+{
+  "experiment_id": "exp_b_video_split",
+  "created_at_utc": "2026-12-14T16:08:55.513788+00:00",
+  "git": {
+    "branch": "feature/evaluation",
+    "commit": "a7106e3",
+    "dirty": "True"
+  },
+  "dataset": {
+    "version": "v1.0.0",
+    "source": "sample-synthetic-traffic",
+    "sampling_interval_sec": 1.0,
+    "annotation_version": "v1.0.0"
+  },
+  "splitting": {
+    "seed": 42,
+    "strategy": "video_level"
+  },
+  "model": {
+    "architecture": "yolo11n.pt",
+    "training_config": {
+      "epochs": 25,
+      "batch_size": 4,
+      "image_size": 320,
+      "device": "cpu",
+      "lr0": 0.01,
+      "patience": 10,
+      "deterministic": true
+    }
+  },
+  "metrics": {
+    "metrics/precision(B)": 0.9420714552083153,
+    "metrics/recall(B)": 0.9118383357966433,
+    "metrics/mAP50(B)": 0.9695454545454545,
+    "metrics/mAP50-95(B)": 0.8840826298701299,
+    "fitness": 0.8840826298701299
+  },
+  "extra": {}
+}

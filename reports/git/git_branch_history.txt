@@ -1,0 +1,54 @@
+=== git branch -a ===
+* develop
+  feature/annotation
+  feature/data-splitting
+  feature/documentation
+  feature/duplicate-detection
+  feature/evaluation
+  feature/frame-extraction
+  feature/model-training
+  feature/yolo-export
+  main
+
+=== git log --oneline --graph --decorate --all ===
+*   c953226 (HEAD -> develop) merge: integrate feature/documentation into develop
+|\  
+| * 3e5febc (feature/documentation) docs: add README, technical report, viva Q&A, presentation, and Git workflow
+|/  
+*   2fe0fff merge: integrate feature/evaluation into develop
+|\  
+| * 5df9304 (feature/evaluation) feat: implement evaluation, visualizations, tests, Streamlit UI, and sample experiments
+|/  
+*   a7106e3 merge: integrate feature/model-training into develop
+|\  
+| * 692f1d1 (feature/model-training) feat: implement reproducible Ultralytics YOLO training pipeline
+|/  
+*   51a9b99 merge: integrate feature/yolo-export into develop
+|\  
+| * 5925a9d (feature/yolo-export) feat: implement automated YOLO format exporter and dataset validator
+|/  
+*   58312c2 merge: integrate feature/annotation into develop
+|\  
+| * 7b91860 (feature/annotation) feat: implement annotation validation and CVAT/Roboflow annotation guide
+|/  
+*   581b133 merge: integrate feature/data-splitting into develop
+|\  
+| * 5a0a6cc (feature/data-splitting) feat: implement random frame vs video-level splitting and leakage metrics
+|/  
+*   b30df23 merge: integrate feature/duplicate-detection into develop
+|\  
+| * 1f3b6c8 (feature/duplicate-detection) feat: implement perceptual hash near-duplicate detection and image validation
+|/  
+*   94c2692 merge: integrate feature/frame-extraction into develop
+|\  
+| * 41a57d3 (feature/frame-extraction) feat: implement video frame extraction, UA-DETRAC setup, and sample generator
+|/  
+* 337ddd6 (main) chore: initialize project structure, configs, and core utilities
+
+=== git status ===
+On branch develop
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	reports/git/git_branch_history.txt
+
+nothing added to commit but untracked files present (use "git add" to track)
