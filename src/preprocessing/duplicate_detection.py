@@ -269,7 +269,7 @@ def detect_duplicates(
             d_rep = hamming_distance_hex(phashes[rep], phashes[i])
             hamming_to_rep.append(d_rep)
             is_redundant.append(True)
-            if sha256s[i] == sha256s[rep] or d_rep == 0:
+            if sha256s[i] == sha256s[rep]:
                 duplicate_types.append("exact_duplicate")
             else:
                 duplicate_types.append("near_duplicate")

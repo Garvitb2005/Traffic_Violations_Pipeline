@@ -1,0 +1,12 @@
+{
+  "experiment_label": "Exp A: Random Frame Split (Leaky)",
+  "split_evaluated": "test",
+  "weights_path": "/Users/garvit/Desktop/sem/sem 7/exam/Feature Engineering & MLOps/traffic-violation-pipeline/reports/experiments/exp_a_random_split/weights/best.pt",
+  "data_yaml": "/Users/garvit/Desktop/sem/sem 7/exam/Feature Engineering & MLOps/traffic-violation-pipeline/data/sample_generated/yolo_dataset/exp_a_random_split/data.yaml",
+  "mAP50": 0.995,
+  "mAP50_95": 0.9394,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1_score": 1.0,
+  "eval_dir": "/Users/garvit/Desktop/sem/sem 7/exam/Feature Engineering & MLOps/traffic-violation-pipeline/reports/experiments/eval_exp_a_random_split"
+}

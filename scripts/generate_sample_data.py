@@ -111,14 +111,13 @@ def generate_synthetic_traffic_dataset(
 
         bg = _draw_road_scene(width, height, scene_seed=seed + v_idx * 100)
 
-        # Spawn 2-3 vehicles per video with different speeds (including red-light stop pause)
-        n_vehicles = int(rng.integers(2, 4))
+        # Spawn 4 non-overlapping vehicles (covering all 4 classes) across 2 lanes
         vehicles = []
-        for k in range(n_vehicles):
+        for k in range(4):
             cls_id, label, color, vw, vh = VEHICLE_TEMPLATES[(v_idx + k) % len(VEHICLE_TEMPLATES)]
-            lane_y = int(height * (0.32 + 0.25 * (k % 2)))
-            start_x = int(rng.integers(20, 140))
-            speed_px = float(rng.uniform(3.0, 9.0))
+            lane_y = int(height * (0.31 + 0.28 * (k % 2)))
+            start_x = int(20 + (k // 2) * 270 + rng.integers(0, 35))
+            speed_px = float(rng.uniform(4.0, 7.5))
             vehicles.append(
                 {
                     "cls_id": cls_id,

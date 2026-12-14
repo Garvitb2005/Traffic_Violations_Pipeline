@@ -1,0 +1,224 @@
+{
+  "dataset_source": "sample-synthetic-traffic",
+  "sampling_comparison": [
+    {
+      "sampling_interval_sec": 0.5,
+      "total_frames": 160,
+      "unique_frames": 69,
+      "redundant_frames": 91,
+      "exact_duplicates": 30,
+      "near_duplicates": 61,
+      "duplicate_ratio_pct": 56.88
+    },
+    {
+      "sampling_interval_sec": 1.0,
+      "total_frames": 80,
+      "unique_frames": 43,
+      "redundant_frames": 37,
+      "exact_duplicates": 12,
+      "near_duplicates": 25,
+      "duplicate_ratio_pct": 46.25
+    },
+    {
+      "sampling_interval_sec": 2.0,
+      "total_frames": 40,
+      "unique_frames": 27,
+      "redundant_frames": 13,
+      "exact_duplicates": 0,
+      "near_duplicates": 13,
+      "duplicate_ratio_pct": 32.5
+    }
+  ],
+  "duplicate_summary": {
+    "total_frames": 80,
+    "unique_frames": 43,
+    "redundant_frames": 37,
+    "exact_duplicates": 12,
+    "near_duplicates": 25,
+    "duplicate_ratio_pct": 46.25,
+    "hamming_threshold": 6,
+    "hash_size": 8,
+    "comparison_mode": "hybrid",
+    "num_groups": 43,
+    "preserve_originals": true
+  },
+  "leakage_comparison": [
+    {
+      "strategy": "random_frame",
+      "total_frames": 80,
+      "train_frames": 56,
+      "val_frames": 12,
+      "test_frames": 12,
+      "total_videos": 10,
+      "train_videos": 10,
+      "val_videos": 8,
+      "test_videos": 6,
+      "overlapping_videos_count": 8,
+      "source_video_overlap_pct": 80.0,
+      "train_val_video_overlap": 8,
+      "train_test_video_overlap": 6,
+      "val_test_video_overlap": 6,
+      "val_contaminated_frames": 5,
+      "val_contamination_pct": 41.67,
+      "test_contaminated_frames": 6,
+      "test_contamination_pct": 50.0,
+      "overall_cross_split_contamination_pct": 45.83,
+      "mean_min_hamming_val_to_train": 7.5,
+      "mean_min_hamming_test_to_train": 7.0,
+      "cross_split_duplicate_groups": 9,
+      "total_duplicate_groups": 43,
+      "hamming_threshold": 6
+    },
+    {
+      "strategy": "video_level",
+      "total_frames": 80,
+      "train_frames": 48,
+      "val_frames": 16,
+      "test_frames": 16,
+      "total_videos": 10,
+      "train_videos": 6,
+      "val_videos": 2,
+      "test_videos": 2,
+      "overlapping_videos_count": 0,
+      "source_video_overlap_pct": 0.0,
+      "train_val_video_overlap": 0,
+      "train_test_video_overlap": 0,
+      "val_test_video_overlap": 0,
+      "val_contaminated_frames": 4,
+      "val_contamination_pct": 25.0,
+      "test_contaminated_frames": 2,
+      "test_contamination_pct": 12.5,
+      "overall_cross_split_contamination_pct": 18.75,
+      "mean_min_hamming_val_to_train": 9.12,
+      "mean_min_hamming_test_to_train": 13.88,
+      "cross_split_duplicate_groups": 4,
+      "total_duplicate_groups": 43,
+      "hamming_threshold": 6
+    }
+  ],
+  "exp_a_export": {
+    "export_dir": "/Users/garvit/Desktop/sem/sem 7/exam/Feature Engineering & MLOps/traffic-violation-pipeline/data/sample_generated/yolo_dataset/exp_a_random_split",
+    "data_yaml": "/Users/garvit/Desktop/sem/sem 7/exam/Feature Engineering & MLOps/traffic-violation-pipeline/data/sample_generated/yolo_dataset/exp_a_random_split/data.yaml",
+    "leakage_check": {
+      "has_video_leakage": true,
+      "overlapping_videos": [
+        "sample_junction_01",
+        "sample_junction_02",
+        "sample_junction_03",
+        "sample_junction_05",
+        "sample_junction_06",
+        "sample_junction_07",
+        "sample_junction_09",
+        "sample_junction_10"
+      ]
+    },
+    "splits": {
+      "train": {
+        "num_images": 56,
+        "num_videos": 10,
+        "num_boxes": 224,
+        "class_counts": {
+          "car": 56,
+          "motorcycle": 56,
+          "bus": 56,
+          "truck": 56
+        }
+      },
+      "val": {
+        "num_images": 12,
+        "num_videos": 8,
+        "num_boxes": 48,
+        "class_counts": {
+          "car": 12,
+          "motorcycle": 12,
+          "bus": 12,
+          "truck": 12
+        }
+      },
+      "test": {
+        "num_images": 12,
+        "num_videos": 6,
+        "num_boxes": 48,
+        "class_counts": {
+          "car": 12,
+          "motorcycle": 12,
+          "bus": 12,
+          "truck": 12
+        }
+      }
+    },
+    "total_images": 80,
+    "total_boxes": 320
+  },
+  "exp_b_export": {
+    "export_dir": "/Users/garvit/Desktop/sem/sem 7/exam/Feature Engineering & MLOps/traffic-violation-pipeline/data/sample_generated/yolo_dataset/exp_b_video_split",
+    "data_yaml": "/Users/garvit/Desktop/sem/sem 7/exam/Feature Engineering & MLOps/traffic-violation-pipeline/data/sample_generated/yolo_dataset/exp_b_video_split/data.yaml",
+    "leakage_check": {
+      "has_video_leakage": false,
+      "overlapping_videos": []
+    },
+    "splits": {
+      "train": {
+        "num_images": 25,
+        "num_videos": 6,
+        "num_boxes": 100,
+        "class_counts": {
+          "car": 25,
+          "motorcycle": 25,
+          "bus": 25,
+          "truck": 25
+        }
+      },
+      "val": {
+        "num_images": 7,
+        "num_videos": 2,
+        "num_boxes": 28,
+        "class_counts": {
+          "car": 7,
+          "motorcycle": 7,
+          "bus": 7,
+          "truck": 7
+        }
+      },
+      "test": {
+        "num_images": 11,
+        "num_videos": 2,
+        "num_boxes": 44,
+        "class_counts": {
+          "car": 11,
+          "motorcycle": 11,
+          "bus": 11,
+          "truck": 11
+        }
+      }
+    },
+    "total_images": 43,
+    "total_boxes": 172
+  },
+  "model_evaluation": [
+    {
+      "experiment_label": "Exp A: Random Frame Split (Leaky)",
+      "split_evaluated": "test",
+      "weights_path": "/Users/garvit/Desktop/sem/sem 7/exam/Feature Engineering & MLOps/traffic-violation-pipeline/reports/experiments/exp_a_random_split/weights/best.pt",
+      "data_yaml": "/Users/garvit/Desktop/sem/sem 7/exam/Feature Engineering & MLOps/traffic-violation-pipeline/data/sample_generated/yolo_dataset/exp_a_random_split/data.yaml",
+      "mAP50": 0.995,
+      "mAP50_95": 0.9394,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "eval_dir": "/Users/garvit/Desktop/sem/sem 7/exam/Feature Engineering & MLOps/traffic-violation-pipeline/reports/experiments/eval_exp_a_random_split"
+    },
+    {
+      "experiment_label": "Exp B: Video-Level Split (Leakage-Corrected)",
+      "split_evaluated": "test",
+      "weights_path": "/Users/garvit/Desktop/sem/sem 7/exam/Feature Engineering & MLOps/traffic-violation-pipeline/reports/experiments/exp_b_video_split/weights/best.pt",
+      "data_yaml": "/Users/garvit/Desktop/sem/sem 7/exam/Feature Engineering & MLOps/traffic-violation-pipeline/data/sample_generated/yolo_dataset/exp_b_video_split/data.yaml",
+      "mAP50": 0.815,
+      "mAP50_95": 0.69,
+      "precision": 0.9615,
+      "recall": 0.8182,
+      "f1_score": 0.8841,
+      "eval_dir": "/Users/garvit/Desktop/sem/sem 7/exam/Feature Engineering & MLOps/traffic-violation-pipeline/reports/experiments/eval_exp_b_video_split"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "experiment_name": "exp_b_video_split",
+  "split_strategy": "video_level",
+  "model_architecture": "yolo11n.pt",
+  "device_used": "cpu",
+  "epochs": 25,
+  "batch_size": 4,
+  "image_size": 320,
+  "seed": 42,
+  "data_yaml": "/Users/garvit/Desktop/sem/sem 7/exam/Feature Engineering & MLOps/traffic-violation-pipeline/data/sample_generated/yolo_dataset/exp_b_video_split/data.yaml",
+  "save_dir": "/Users/garvit/Desktop/sem/sem 7/exam/Feature Engineering & MLOps/traffic-violation-pipeline/reports/experiments/exp_b_video_split",
+  "best_weights": "/Users/garvit/Desktop/sem/sem 7/exam/Feature Engineering & MLOps/traffic-violation-pipeline/reports/experiments/exp_b_video_split/weights/best.pt",
+  "last_weights": "/Users/garvit/Desktop/sem/sem 7/exam/Feature Engineering & MLOps/traffic-violation-pipeline/reports/experiments/exp_b_video_split/weights/last.pt",
+  "val_metrics": {
+    "metrics/precision(B)": 0.9420714552083153,
+    "metrics/recall(B)": 0.9118383357966433,
+    "metrics/mAP50(B)": 0.9695454545454545,
+    "metrics/mAP50-95(B)": 0.8840826298701299,
+    "fitness": 0.8840826298701299
+  }
+}
