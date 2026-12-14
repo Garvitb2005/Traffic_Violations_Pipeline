@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import random
 from pathlib import Path
 from typing import Any
@@ -61,6 +62,7 @@ def train_yolo_model(
     sampling_interval_sec: float | None = None,
 ) -> dict[str, Any]:
     """Validate dataset, train Ultralytics YOLO, and save logs/manifests/metrics."""
+    os.environ.setdefault("YOLO_CONFIG_DIR", "/tmp/ultralytics")
     from ultralytics import YOLO
 
     yaml_path = Path(data_yaml).resolve()
@@ -71,6 +73,13 @@ def train_yolo_model(
     if not validation["valid"]:
         raise ValueError(f"Pre-training dataset validation failed: {validation['errors']}")
 
+    # Prefer locally cached weights under models/ if bare filename is specified
+    resolved_weights = model_weights
+    if not Path(model_weights).exists():
+        local_candidate = resolve_path(Path("models") / Path(model_weights).name)
+        if local_candidate.exists():
+            resolved_weights = str(local_candidate)
+
     set_reproducibility_seed(seed)
     chosen_device = resolve_device(device)
     out_project = Path(project_dir).resolve()
@@ -79,14 +88,14 @@ def train_yolo_model(
     logger.info(
         "Starting YOLO training | exp=%s | weights=%s | epochs=%d | imgsz=%d | batch=%d | device=%s",
         experiment_name,
-        model_weights,
+        resolved_weights,
         epochs,
         image_size,
         batch_size,
         chosen_device,
     )
 
-    model = YOLO(model_weights)
+    model = YOLO(resolved_weights)
     results = model.train(
         data=str(yaml_path),
         epochs=epochs,
